@@ -1,0 +1,37 @@
+div{
+    border: 1px solid black;
+    height: 100vh;
+    /* background-color: rgba(255,0,0,0.1); */
+    /* 4 value is opacity */
+    /*red */
+    /* background-color: rgba(0,255,0); */
+    /*green */
+    /* background-color: rgba(0,0,255,0.4); */
+    /*blue */
+    /* background-color: hsl(240, 100%,50%); */
+    /* background-color: hsla(150, 100%,50%,0.5); */
+    /* background-color: #fafafa; */
+    /* background-image: linear-gradient(to bottom,red,rgb(243, 241, 241),rgb(98, 227, 69),blue, orange,yellow,pink,purple,skyblue); */
+    /* background-image: radial-gradient(ellipse 200px 100px at 800px 300px, yellow,purple,blue,rgb(69, 219, 69),brown,aqua,orange,lime,grey); */
+
+    /* background-image: radial-gradient(ellipse closest-side at 200px 200px aqua,purple,red); */
+    background-image: radial-gradient(circle 200px at 300px 300px,yellow,aqua,purple,red);
+    
+}
+
+
+/* 
+ background-image: radial-gradient(shape, size at position, color1,color2).
+ >>>closest side
+ >>>farthest side
+ >>>closest corner
+ >>>farthest corner
+background-image: linear-gradient(direction,stage of color1,color2, color3).
+hex values - 0-9 a-f
+0 - red
+120 - green
+240 - blue
+100% - saturation is lowest darkness 
+100% - lightness is highest whiteness
+*/
+

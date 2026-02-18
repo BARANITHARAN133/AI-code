@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /*form,label,input{
+            border: 1px solid black;
+        }*/
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend><b>Student Details</b></legend>
+    <form action="#" autocomplete="on">
+        <label for="fname">FirstName:</label>
+        <input type="text" name="user_first_name" id="fname" placeholder="Enter First Name" required autofocus>
+        <br>
+        <br>
+        <label for="lname">LastName:</label>
+        <input type="text" name="user_last_name" id="lname" placeholder="Entyer Last Name"required>
+        <br>
+        <br>
+        <label for="Age">Age:</label>
+        <input type="number" name="user_age" id="Age" min="18" max="30" required>
+        <!-- step value is incresed the step value -->
+        <br>
+        <br>
+        <label for="email">Email</label>
+        <input type="email" name="user_email" id="email" placeholder="example123@gmail.com" required>
+        <br/>
+        <br/>
+        <label for="phno">Mobile:</label>
+        <input type="tel" name="user_contact_no" id="phno" required pattern="[0-9]{10}"/>
+        <br/>
+        <br/>
+        <label for="">Gender:</label>
+        <input type="radio" name="gender" id="" value="male">Male
+        <input type="radio" name="gender" id="" value="male">Female
+        <input type="radio" name="gender" id="" value="others">Others
+        <br>
+        <br>
+        <label for="Dob">DOB:</label>
+        <input type="date" name="user_dob" id="Dob" required>
+        <br>
+        <br>
+        <label for="">Qualification:</label>
+        <input type="checkbox" name="user_Qualification1" id="b.e" value="B.E">B.E
+        <input type="checkbox" name="user_Qualification2" id="m.e" value="M.E">M.E
+        <input type="checkbox" name="user_Qualification3" id="others" value="Others">Others
+        <br>
+        <br>
+        <label for="">Choose Course:</label>
+        <select name="" id="">
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="IT">IT</option>
+            <option value="MECH">MECH</option>
+            <!-- you can change the default dropdown is use selected attribute -->
+            <br>
+            <br>
+        </select>
+        <br>
+        <br>
+        <label for="user_address">Address:</label>
+        <textarea name="address" id="user_address" rows="5" cols="20"></textarea>
+        <br>
+        <br>
+        <!--<input type="color">
+        <br>
+        <input type="file">
+        <br>-->
+        <input type="submit">
+        <input type="Reset">
+        <br>
+        </form>
+    </fieldset>
+</body>
+</html>

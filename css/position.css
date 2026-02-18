@@ -1,0 +1,41 @@
+#gp{
+    border: 1px solid black;
+    padding: 50px;
+    background-color: bisque;
+    height: 200vh;
+}
+#raja{
+    border: 1px solid black;
+    background-color: aqua;
+    height: 100vh;
+     /* position: relative;now not change the child1 into the parent border because it is present by fixed */
+
+}
+.content{
+    border: 1px solid black;
+    height:200px;
+    width: 200px;
+}
+#child1{
+    background-color: red;
+    /* position:static; */
+    /* position: absolute; it consider the imaginary border line as 0px */
+    /* absolute share the own space in next element*/
+    /* position: relative; */
+    /* it is consider the own(parent) border line as 0px */
+    /* relative is not share the space of next element */
+ /* position: fixed;     it is similar to absolute but the main difference is only always consider the imaginary border line   */
+ position: sticky;
+    left: 0px;
+    top: 0px;
+}
+#child2{
+    background-color: rgb(113, 250, 8);
+    position:static;
+    left: 200px;
+}
+#child3{
+    background-color: rgb(8, 69, 253);
+    position:static;
+    left: 200px;
+}

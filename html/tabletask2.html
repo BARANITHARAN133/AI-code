@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Timetable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      color: #e0e0e0;
+    }
+
+    /* ── Page Title ── */
+    .page-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00d2ff, #7b2ff7, #ff6fd8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: #9a8fc2;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-add-time {
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      color: #fff;
+    }
+
+    .btn-add-row {
+      background: linear-gradient(135deg, #7b2ff7, #9b59b6);
+      color: #fff;
+    }
+
+    .btn-delete {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: #fff;
+    }
+
+    .btn-color {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #1a1a2e;
+    }
+
+    .btn-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Table Container ── */
+    .table-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      overflow-x: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      max-width: 95vw;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 4px;
+      width: 100%;
+      min-width: 600px;
+    }
+
+    thead th {
+      background: linear-gradient(135deg, #1e1e3f, #2d2b55);
+      color: #b8b5ff;
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 10px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    thead th:first-child {
+      background: linear-gradient(135deg, #7b2ff7, #9b59b6);
+      color: #fff;
+    }
+
+    thead th .delete-col-btn {
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      background: rgba(231, 76, 60, 0.8);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    thead th:hover .delete-col-btn {
+      display: flex;
+    }
+
+    tbody td {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+      min-width: 100px;
+    }
+
+    tbody td:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.03);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    tbody td:first-child {
+      background: linear-gradient(135deg, #1a1a3e, #2c2c54);
+      color: #a29bfe;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    tbody td:first-child:hover {
+      background: linear-gradient(135deg, #2a2a5e, #3c3c74);
+    }
+
+    /* Row hover effect */
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Delete row button */
+    .delete-row-btn {
+      position: absolute;
+      top: 50%;
+      right: 2px;
+      transform: translateY(-50%);
+      background: rgba(231, 76, 60, 0.7);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    tbody td:first-child:hover .delete-row-btn {
+      display: flex;
+    }
+
+    /* ── Lunch Break Cell ── */
+    .lunch-cell {
+      background: linear-gradient(135deg, #2d3436, #636e72) !important;
+      color: #fdcb6e !important;
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Subject Colors ── */
+    .subject-python {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+      color: #dbeafe !important;
+    }
+
+    .subject-web {
+      background: linear-gradient(135deg, #059669, #047857) !important;
+      color: #d1fae5 !important;
+    }
+
+    .subject-sql {
+      background: linear-gradient(135deg, #d97706, #b45309) !important;
+      color: #fef3c7 !important;
+    }
+
+    .subject-django {
+      background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+      color: #fee2e2 !important;
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      background: linear-gradient(145deg, #1e1e3f, #2d2b55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px;
+      min-width: 360px;
+      max-width: 90vw;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      animation: scaleIn 0.3s ease;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00d2ff, #7b2ff7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 0.82rem;
+      color: #9a8fc2;
+      margin-bottom: 6px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal input[type="text"],
+    .modal input[type="time"],
+    .modal input[type="color"],
+    .modal select {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      color: #e0e0e0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .modal input:focus,
+    .modal select:focus {
+      border-color: #7b2ff7;
+      box-shadow: 0 0 0 3px rgba(123, 47, 247, 0.15);
+    }
+
+    .modal input[type="color"] {
+      height: 50px;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.08);
+      color: #aaa;
+    }
+
+    .btn-confirm {
+      background: linear-gradient(135deg, #7b2ff7, #00d2ff);
+      color: #fff;
+    }
+
+    /* ── Color Legend ── */
+    .color-legend {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: transform 0.2s;
+    }
+
+    .legend-item:hover {
+      transform: scale(1.05);
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Time Info Badge ── */
+    .time-badge {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      color: #b8b5ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 1s ease;
+    }
+
+    .time-badge .clock-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 1.6rem;
+      }
+
+      .table-container {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      thead th,
+      tbody td {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+
+      .modal {
+        min-width: 300px;
+        padding: 24px;
+      }
+
+      .toolbar {
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="page-title">📅 Dynamic Timetable</h1>
+  <p class="page-subtitle">Add time slots, days & color code your subjects</p>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-add-time" id="btnAddTime" onclick="openAddTimeModal()">
+      <span class="btn-icon">🕐</span> Add Time Slot
+    </button>
+    <button class="btn btn-add-row" id="btnAddRow" onclick="openAddRowModal()">
+      <span class="btn-icon">➕</span> Add Day / Row
+    </button>
+    <button class="btn btn-color" id="btnAddColor" onclick="openColorModal()">
+      <span class="btn-icon">🎨</span> Add Subject Color
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table id="timetable">
+      <thead>
+        <tr id="headerRow"></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <!-- Color Legend -->
+    <div class="color-legend" id="colorLegend"></div>
+  </div>
+
+  <!-- Add Time Slot Modal -->
+  <div class="modal-overlay" id="timeModal">
+    <div class="modal">
+      <h3>🕐 Add Time Slot</h3>
+      <label for="timeFrom">From</label>
+      <input type="time" id="timeFrom" value="09:00">
+      <label for="timeTo">To</label>
+      <input type="time" id="timeTo" value="10:00">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal('timeModal')">Cancel</button>
+        <button class="btn btn-confirm" onclick="addTimeSlot()">Add Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Row Modal -->
+  <div class="modal-overlay" id="rowModal">
+    <div class="modal">
+      <h3>➕ Add Day / Row</h3>
+      <label for="rowName">Day Name</label>
+      <input type="text" id="rowName" placeholder="e.g. Saturday">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal('rowModal')">Cancel</button>
+        <button class="btn btn-confirm" onclick="addRow()">Add Row</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Modal -->
+  <div class="modal-overlay" id="colorModal">
+    <div class="modal">
+      <h3>🎨 Add Subject Color</h3>
+      <label for="subjectName">Subject Name</label>
+      <input type="text" id="subjectName" placeholder="e.g. Mathematics">
+      <label for="subjectColor">Pick a Color</label>
+      <input type="color" id="subjectColor" value="#7b2ff7">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal('colorModal')">Cancel</button>
+        <button class="btn btn-confirm" onclick="addSubjectColor()">Save Color</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Cell Modal -->
+  <div class="modal-overlay" id="editCellModal">
+    <div class="modal">
+      <h3>✏️ Edit Cell</h3>
+      <label for="cellSubject">Subject / Content</label>
+      <input type="text" id="cellSubject" placeholder="e.g. Python">
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal('editCellModal')">Cancel</button>
+        <button class="btn btn-confirm" onclick="saveCellEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Badge -->
+  <div class="time-badge">
+    <span class="clock-icon">🕐</span>
+    <span id="currentTime"></span>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════
+    //  DATA
+    // ══════════════════════════════════════
+    let timeSlots = ['10:00 AM – 12:00 PM', '12:00 PM – 2:00 PM', '2:00 PM – 3:00 PM', '3:00 PM – 5:00 PM'];
+
+    let rows = [
+      { day: 'Monday', subjects: ['Python', 'Web', 'Lunch Break', 'SQL'] },
+      { day: 'Tuesday', subjects: ['SQL', 'Django', 'Lunch Break', 'Python'] },
+      { day: 'Wednesday', subjects: ['Web', 'Python', 'Lunch Break', 'Django'] },
+      { day: 'Thursday', subjects: ['Django', 'SQL', 'Lunch Break', 'Python'] },
+      { day: 'Friday', subjects: ['Python', 'Web', 'Lunch Break', 'Web'] },
+    ];
+
+    let subjectColors = {
+      'Python': { bg: 'linear-gradient(135deg, #2563eb, #1d4ed8)', text: '#dbeafe' },
+      'Web': { bg: 'linear-gradient(135deg, #059669, #047857)', text: '#d1fae5' },
+      'SQL': { bg: 'linear-gradient(135deg, #d97706, #b45309)', text: '#fef3c7' },
+      'Django': { bg: 'linear-gradient(135deg, #dc2626, #b91c1c)', text: '#fee2e2' },
+      'Lunch Break': { bg: 'linear-gradient(135deg, #2d3436, #636e72)', text: '#fdcb6e' },
+    };
+
+    let editingCell = null;
+
+    // ══════════════════════════════════════
+    //  RENDER TABLE
+    // ══════════════════════════════════════
+    function renderTable() {
+      // Header
+      const headerRow = document.getElementById('headerRow');
+      headerRow.innerHTML = '<th>📅 Day</th>';
+      timeSlots.forEach((slot, i) => {
+        headerRow.innerHTML += `
+                    <th>
+                        ${slot}
+                        <button class="delete-col-btn" onclick="deleteTimeSlot(${i})" title="Delete slot">✕</button>
+                    </th>`;
+      });
+
+      // Body
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      rows.forEach((row, rowIdx) => {
+        const tr = document.createElement('tr');
+        // Day cell
+        const dayTd = document.createElement('td');
+        dayTd.innerHTML = `${row.day}<button class="delete-row-btn" onclick="deleteRow(${rowIdx})" title="Delete row">✕</button>`;
+        tr.appendChild(dayTd);
+
+        // Subject cells
+        timeSlots.forEach((_, colIdx) => {
+          const td = document.createElement('td');
+          const subject = row.subjects[colIdx] || '';
+          td.textContent = subject;
+          td.onclick = () => openEditCell(rowIdx, colIdx, subject);
+
+          // Apply color
+          if (subject && subjectColors[subject]) {
+            td.style.background = subjectColors[subject].bg;
+            td.style.color = subjectColors[subject].text;
+          }
+
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      // Legend
+      renderLegend();
+    }
+
+    function renderLegend() {
+      const legend = document.getElementById('colorLegend');
+      legend.innerHTML = '';
+      for (const [name, colors] of Object.entries(subjectColors)) {
+        if (name === 'Lunch Break') continue;
+        const item = document.createElement('div');
+        item.className = 'legend-item';
+        item.innerHTML = `<span class="legend-dot" style="background: ${colors.bg}"></span>${name}`;
+        legend.appendChild(item);
+      }
+    }
+
+    // ══════════════════════════════════════
+    //  ADD TIME SLOT
+    // ══════════════════════════════════════
+    function openAddTimeModal() {
+      document.getElementById('timeModal').classList.add('active');
+    }
+
+    function addTimeSlot() {
+      const from = document.getElementById('timeFrom').value;
+      const to = document.getElementById('timeTo').value;
+      if (!from || !to) return;
+
+      const label = formatTime(from) + ' – ' + formatTime(to);
+      timeSlots.push(label);
+
+      // Add empty subject for each row
+      rows.forEach(row => row.subjects.push(''));
+
+      closeModal('timeModal');
+      renderTable();
+    }
+
+    function deleteTimeSlot(index) {
+      if (timeSlots.length <= 1) return;
+      timeSlots.splice(index, 1);
+      rows.forEach(row => row.subjects.splice(index, 1));
+      renderTable();
+    }
+
+    function formatTime(t) {
+      const [h, m] = t.split(':').map(Number);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const hour = h % 12 || 12;
+      return `${hour}:${m.toString().padStart(2, '0')} ${ampm}`;
+    }
+
+    // ══════════════════════════════════════
+    //  ADD ROW
+    // ══════════════════════════════════════
+    function openAddRowModal() {
+      document.getElementById('rowName').value = '';
+      document.getElementById('rowModal').classList.add('active');
+    }
+
+    function addRow() {
+      const name = document.getElementById('rowName').value.trim();
+      if (!name) return;
+      rows.push({ day: name, subjects: new Array(timeSlots.length).fill('') });
+      closeModal('rowModal');
+      renderTable();
+    }
+
+    function deleteRow(index) {
+      if (rows.length <= 1) return;
+      rows.splice(index, 1);
+      renderTable();
+    }
+
+    // ══════════════════════════════════════
+    //  ADD SUBJECT COLOR
+    // ══════════════════════════════════════
+    function openColorModal() {
+      document.getElementById('subjectName').value = '';
+      document.getElementById('subjectColor').value = '#7b2ff7';
+      document.getElementById('colorModal').classList.add('active');
+    }
+
+    function addSubjectColor() {
+      const name = document.getElementById('subjectName').value.trim();
+      const color = document.getElementById('subjectColor').value;
+      if (!name) return;
+
+      // Generate a slightly darker shade for gradient
+      const darkerColor = darkenHex(color, 25);
+      const lightText = lightenHex(color, 80);
+
+      subjectColors[name] = {
+        bg: `linear-gradient(135deg, ${color}, ${darkerColor})`,
+        text: lightText
+      };
+
+      closeModal('colorModal');
+      renderTable();
+    }
+
+    // ══════════════════════════════════════
+    //  EDIT CELL
+    // ══════════════════════════════════════
+    function openEditCell(rowIdx, colIdx, currentValue) {
+      editingCell = { rowIdx, colIdx };
+      document.getElementById('cellSubject').value = currentValue;
+      document.getElementById('editCellModal').classList.add('active');
+      setTimeout(() => document.getElementById('cellSubject').focus(), 100);
+    }
+
+    function saveCellEdit() {
+      if (!editingCell) return;
+      const value = document.getElementById('cellSubject').value.trim();
+      rows[editingCell.rowIdx].subjects[editingCell.colIdx] = value;
+      editingCell = null;
+      closeModal('editCellModal');
+      renderTable();
+    }
+
+    // ══════════════════════════════════════
+    //  MODAL HELPERS
+    // ══════════════════════════════════════
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    // ══════════════════════════════════════
+    //  COLOR UTILITIES
+    // ══════════════════════════════════════
+    function darkenHex(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.max(0, (num >> 16) - Math.round(2.55 * percent));
+      const g = Math.max(0, ((num >> 8) & 0x00FF) - Math.round(2.55 * percent));
+      const b = Math.max(0, (num & 0x0000FF) - Math.round(2.55 * percent));
+      return `#${(r << 16 | g << 8 | b).toString(16).padStart(6, '0')}`;
+    }
+
+    function lightenHex(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.min(255, (num >> 16) + Math.round(2.55 * percent));
+      const g = Math.min(255, ((num >> 8) & 0x00FF) + Math.round(2.55 * percent));
+      const b = Math.min(255, (num & 0x0000FF) + Math.round(2.55 * percent));
+      return `#${(r << 16 | g << 8 | b).toString(16).padStart(6, '0')}`;
+    }
+
+    // ══════════════════════════════════════
+    //  LIVE CLOCK
+    // ══════════════════════════════════════
+    function updateClock() {
+      const now = new Date();
+      const options = { weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      document.getElementById('currentTime').textContent = now.toLocaleString('en-US', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ══════════════════════════════════════
+    //  INIT
+    // ══════════════════════════════════════
+    renderTable();
+  </script>
+</body>
+
+</html>

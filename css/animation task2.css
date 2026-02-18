@@ -1,0 +1,113 @@
+#mydiv{
+    border: 1px solid black;
+    height: 400px;
+    width: 400px;
+    border-radius: 50%;
+    background-color: yellow;
+}
+#mydiv1{
+    border: 1px solid white;
+    height: 90px;
+    width: 140px;
+    position: absolute;
+    left: 60px;
+    top: 100px;
+    border-radius: 100%;
+    background-color: white;
+}
+#mydiv2{
+    border: 1px solid burlywood;
+    background-color: burlywood;
+    height: 80px;
+    width: 130px;
+    border-radius: 100%;
+    position: relative;
+    right: 2px;
+    top: 5px;
+}
+#mydiv3{
+    border: 1px solid black;
+    background-color: black;
+    height: 45px;
+    width: 45px;
+    border-radius: 100%;
+    position: relative;
+    left: 7px;
+    top: 9px;
+}
+#mydiv3,#mydiv6{
+    animation-name: para;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+
+}
+@keyframes para{
+    from{
+        left: 50px;
+    }
+    to{
+        right: 50px;
+    }
+}
+#mydiv4{
+    border: 1px solid white;
+    height: 90px;
+    width: 140px;
+    position: relative;
+    left: 180px;
+    bottom: 45px;
+    border-radius: 100%;
+    background-color: white;
+
+}
+#mydiv5{
+    border: 1px solid burlywood;
+    background-color: burlywood;
+    height: 80px;
+    width: 130px;
+    border-radius: 100%;
+    position: relative;
+    right: 2px;
+    top: 5px;
+}
+#mydiv6{
+    border: 1px solid black;
+    background-color: black;
+    height: 45px;
+    width: 45px;
+    border-radius: 100%;
+    position: relative;
+    left: 7px;
+    top: 9px;
+}
+#mydiv7{
+    border: 1px solid white;
+    background-color: white;
+    height: 100px;
+    width: 200px;
+    border-radius: 100%;
+    position: relative;
+    right: 130px;
+    top: 60px;
+}
+img{
+    position: relative;
+    left: 20px;
+    top: 20px;
+    border-radius: 100%;
+}
+img,#mydiv8{
+    animation-name: para;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+@keyframes para1{
+    from{
+        top: 20px;
+    }
+    to{
+        bottom: 20px;
+    }
+}

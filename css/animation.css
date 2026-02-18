@@ -1,0 +1,90 @@
+ p{ 
+    border: 1px solid black ;
+    height: 200px;
+    width: 200px;
+    animation-name: para;
+    animation-duration: 5s;
+    animation-iteration-count:initial;
+    position: relative; 
+    animation-direction:alternate-reverse; 
+    /* animation-direction: reverse; */
+    animation-delay:3s ;
+   
+    /* /* transition: height 5s, width 10s; */
+    transition-duration: 10s;
+    transition-delay: 2s;
+    transition-timing-function:ease ;
+    transition-timing-function: ease-in;
+    transition-timing-function: ease-out;
+    transition-timing-function: ease-in-out; 
+ }
+
+/* ease - slow start, then fast and end slowly */
+/* ease-in - slow start */
+/* ease-in-out - slow start in slow end */
+/* linear - same speed through out the duration */
+/* p:hover{
+    /* height: 400px;
+    width: 400px; */
+    /* transform: rotate(3600deg); */
+    /* transform: translate(250px,250px); }*/
+
+/* animation - with out hovering effect element itself it should make some action             css3 allow you to make animation on the webpage */
+/* animation can be done in two ways
+1==> from and to
+2==> satging is multiple colors or action*/
+
+
+/*syntax of animation------ from and to */ 
+/* @keyframes para {
+    from{
+        background-color: rgb(125, 193, 15);
+    }
+    to{
+        background-color:blueviolet;
+    }
+} */
+/*syntax of animation------ staging */ 
+/* @keyframes para {
+    0%{
+        background-color: red;
+        left: 0px;
+        top: 0px;
+    }25%{
+        background-color: aqua;
+        top: 0px;
+        left: 250px;
+    }50%{
+        background-color: yellow;
+        top: 250px;
+        left: 250px;
+    }75%{
+        background-color: blue;
+        top: 250px;
+        left: 0px;
+    }100%{
+        background-color: magenta;
+        top: 0px;
+        left: 0px;
+
+    }
+} */
+/* button:hover + #para1{
+    animation-name: fontbig;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+}
+button:hover ~ #para2{
+    animation-name: fontbig;
+    animation-duration: 1s;
+    animation-fill-mode: backwards;
+} */
+@keyframes para {
+    from{
+        font-size: 20px;
+    }
+    to{
+        font-size: 0.5px;
+    }
+    
+}

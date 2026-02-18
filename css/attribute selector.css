@@ -1,0 +1,35 @@
+img{
+    height:200px;
+    width: 220px;
+    
+}
+/* type-1: just with attribute will be targetting element*/ 
+    
+    /* img[alt]{
+    border: 5px solid palevioletred;
+} */
+/*type 2: attribute with the value element will get targetted*/
+
+/* img[alt="peacock"]{
+    border: 5px solid blue;
+} */
+/*type-3: attribute with carrot symbol check for prefix word*/
+/* img[alt^="birds"]{
+    border: 5px solid red;
+} */
+/*type-4: attribute with dollar symbol check for suffix word*/
+/* img[alt$="beautiful"]{
+    border: 5px solid rgb(0, 255, 47);
+} */
+/*type-5: attribute with vertical line or pipeline check for value followed by hyphen*/
+/* img[alt|=wild]{
+    border: 5px solid rgb(241, 7, 175);
+} */
+/*type-6: attribute with tilt symbol check for value followed by space*/
+ /* img[alt~="wild"]{
+    border: 5px solid rgb(1, 135, 179);
+}  */
+/*type-7: attribute with dollar symbol check for suffix word*/
+/* img[alt*="i"]{ 
+    border: 5px solid rgb(222, 237, 7);
+ } */

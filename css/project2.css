@@ -1,0 +1,35 @@
+
+#heading{
+  background-image: url(https://jolly-kalam-23776e.netlify.app/parallaxsite/img/image1.jpg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  height: 100vh;
+}
+h1{
+  text-align: center;
+  position: relative;
+  top: 300px;
+  background-color: #585858;
+  color: white;
+  
+}
+#h{
+  text-align: center;
+}
+#section1{
+  text-align: center;
+}
+.image2{
+  background-image: url(https://jolly-kalam-23776e.netlify.app/parallaxsite/img/image2.jpg);
+   min-height: 100%;
+   background-repeat: no-repeat;
+   opacity: 0.7;
+}
+.image3{
+  background-image: url(https://jolly-kalam-23776e.netlify.app/parallaxsite/img/image3.jpg);
+min-height: 100%;
+background-repeat: no-repeat;
+opacity: 0.7;
+}
+

@@ -1,0 +1,26 @@
+#background{
+    background-color: aqua;
+    border: 1px solid black;
+    overflow: hidden;
+}
+
+p{
+   
+    height:50px;
+    padding-top: 20px;
+    color: blue;
+    animation-name: righttoleft;
+    animation-duration:20s;
+    animation-iteration-count: infinite;
+    position: relative;
+    transition-timing-function: linear;
+   
+}
+@keyframes righttoleft {
+    from{
+        left: 100%;
+    }
+    to{
+        left:-100%;
+    }
+}

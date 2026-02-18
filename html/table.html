@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+        table,th,td{
+         /* border-spacing:12px ;*/
+            border: 1px solid rgb(4, 93, 105);
+            border-collapse: collapse;
+        }
+        td{
+          text-align: center;
+        }
+       th,td{
+            padding: 15px;
+        }
+    </style>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <th>S.No</th>
+        <th>EmpName</th>
+        <th>Location</th>
+        <th>Emp Current Location</th>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Smith</td>
+          <td>Bangalore</td>
+          <td rowspan="3">Chennai
+          </td>
+          <tr><td>2</td>
+          <td>Raja</td>
+          <td>Mumbai</td>
+          <td>Chennai</td></tr>
+          <tr><td>3</td>
+          <td>Ram</td>
+          <td>Chennai</td>
+          <td>Chennai</td></tr>
+          <tr><td>4</td>
+          <td>Benny</td>
+          <td>USA</td>
+          <td>Bangalore</td></tr>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

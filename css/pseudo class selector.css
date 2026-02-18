@@ -1,0 +1,104 @@
+a:link{
+    color: green;
+}
+a:hover{
+    font-size: 30px;
+    color: aqua;
+}
+span{ 
+    border:1px solid blue;
+    display: inline;
+ }
+/* p{
+    border:1px solid blue;
+    display: block;
+ } */
+/* span:hover{ 
+    display: block;
+
+} */
+/*   */
+/* button:hover+span{
+    display: block;
+
+} */
+ /* article{
+    display: none;
+} */
+ /* article{ 
+    visibility: hidden;
+  } */
+   /* h1{
+    visibility: hidden;
+   }
+  div{ 
+    border: 1px solid black;
+    height: 100vh;
+  } 
+  button:hover+div>h1{
+    visibility: visible;
+  }
+button:hover+div{ 
+    background-color:red;
+ }
+img{
+    opacity: 0.1;
+  }
+img:hover{
+    opacity:1.0;
+} */
+/* input[type="text"]:enabled{
+    background-color: blue;
+}
+input:disabled{
+    background-color: coral; 
+}*/
+/* input:focus{
+    background-color: darkmagenta;
+} */
+/* input:read-only{
+    background-color: dodgerblue;
+} */
+ /* input:raed-write{
+   background-color: gray;
+ } */
+  /* input:required{
+    background-color: hotpink;
+  } */
+/* div>p{
+    background-color: khaki;
+} */
+ /* div>p:first-child{
+    background-color: aquamarine;
+ }
+ div>p:last-child{
+    background-color: firebrick;
+ }
+ div>p:nth-child(2){
+    background-color: lightcoral;
+ }
+ div>p:nth-child(3){
+    background-color: rgb(175, 248, 5);
+ }
+ div>p:nth-child(4){
+    background-color: rgb(22, 247, 6);
+ } */
+ /* div>p:nth-child(even){
+    background-color: deepskyblue;
+    
+ }
+ div>p:nth-child(odd){
+    background-color: rgb(244, 4, 152);
+ } 
+div>p:nth-child(2n){
+    background-color: greenyellow;
+} */
+div>i:first-of-type{
+    background-color: darkolivegreen;
+}
+div>i:last-of-type{
+    background-color: darkolivegreen;
+}
+div>i:nth-of-type(2){
+    background-color: darkolivegreen;
+}

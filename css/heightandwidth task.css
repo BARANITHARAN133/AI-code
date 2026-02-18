@@ -1,0 +1,29 @@
+/* #form{
+    border: 1px solid black;
+    text-align: center;
+    background-color: aqua;
+    
+}
+#terms{
+    text-align: center;
+    height:60vh;
+   border: 1px solid black;
+   background-color: bisque;
+   padding: 50px;
+   
+}
+#condition{
+    height: 50vh;
+    overflow: scroll;
+    background-color: beige;
+   
+
+}
+ol>li{
+    line-height: 60px;
+    text-align: center;
+    list-style-position: inside;
+}
+#foot{
+    text-align: center;
+} */

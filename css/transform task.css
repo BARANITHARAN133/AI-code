@@ -1,0 +1,56 @@
+nav{
+    border: 1px solid black;
+    text-align: right;
+    left: 20px;
+    color: rgb(238, 1, 1);
+    word-spacing: 30px;
+    padding: 10px;
+    display:block;
+    background-color: aqua;
+
+
+}
+#comname{
+    position: absolute;
+    left: 20px;
+    line-height: 10px;
+    color: black;
+}
+#mydiv1{
+    background-image: url(https://cdn.pixabay.com/photo/2025/03/03/17/47/cliffs-9444605_1280.jpg);
+    height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 1px solid black;
+}
+
+
+   
+
+.raja1{
+    border: 1px solid black;
+    display: inline-block;
+    margin-left: 350px;
+    height: 200px;
+    width: 300px;
+    text-align: center;
+    margin-top: 100px;
+    transform: skew(-200deg);
+    background-color: blue;
+  
+}
+    
+
+#raja2{
+    border: 1px solid black;
+    display:block;
+    margin-left:570px;
+    height: 200px;
+    width: 300px;
+    text-align: center;
+    margin-top: 100px;
+    transform: skew(-200deg);
+    background-color: blue;
+
+}
+

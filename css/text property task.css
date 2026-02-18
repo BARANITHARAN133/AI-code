@@ -1,0 +1,28 @@
+nav{
+    color:blue;
+    background-color: aqua;
+    border: 1px solid black;
+    text-align: center;
+    word-spacing: 300px;
+    height: 1vh;
+    padding: 70px;
+    font-size: 20px;
+}
+a{
+    text-align: center;
+}
+p{
+    color: red;
+    text-align: start;
+    text-transform: initial;
+    text-shadow: 1px 1px black;
+    text-indent:50px ;
+    line-height: 50px;
+    word-spacing:50px ;
+    letter-spacing: 10px;
+    /* font-variant: small-caps; */
+    font-size: 30px;
+    /* font-weight: 800;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;  */
+}

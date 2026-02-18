@@ -1,0 +1,55 @@
+p::first-letter{
+    font-size: xx-large;
+    color: red;
+}
+p::first-line{
+    color:brown;
+}
+p::selection{
+    color: white;
+    background-color: blueviolet;
+}
+ul>li::marker{
+    color: purple;
+    font-size: xx-large;
+}
+div{
+    border: 1px solid black;
+    text-align: center;
+}
+h1::before{
+    content:".....";
+    color:red;
+
+}
+h1::after{
+    content:".....";
+    color:red
+}
+ /* position */
+ div{
+    border:1px solid black;
+ }
+ h1{
+    text-align: center;
+    position:relative;
+ }
+
+ h1::before{
+    content:"";
+    border: 1px solid rgb(24, 41, 47);
+    border-bottom-style: none;
+    position: absolute;
+    left:50px;
+    top:20px;
+    width:580px;
+ }
+ h1::after{
+    content:"";
+    border: 1px solid rgb(24, 41, 47);
+    border-bottom-style: none;
+    position: absolute;
+    right:50px;
+    top:20px;
+    width:580px;
+ } 

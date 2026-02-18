@@ -1,0 +1,24 @@
+p{
+    border: 1px solid black;
+    /* padding-top: 45px;
+    padding-right: 20px;
+    padding-bottom: 45px;
+    padding-left: 20px; */
+    /* shorten time tag */
+    padding: 40px 20px 40px 20px;
+    /* it describe the 1st value in top,3rd value in bottom,2nd value in both right and left */
+    /* padding: 40px 20px 40px;     */
+    /* margin-top: 50px;
+    margin-right: 100px;
+    margin-bottom: 50px;
+    margin-left: 100px; */
+    /* margin has similar to padding like 3 values shorten property*/
+    width: 100%;
+    padding: 45px;
+    /* box-sizing: content-box;  no changes*/
+ box-sizing: border-box; 
+   /* it avoid overflow x */
+    /* syntax:
+    contentbox --> width + padding
+    borderbox --> width - padding */
+}

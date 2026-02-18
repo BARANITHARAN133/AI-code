@@ -1,0 +1,42 @@
+#mydiv1{
+    border: 15px dashed black;
+    background-image: url(https://cdn.pixabay.com/photo/2024/03/11/15/25/trees-8626959_1280.jpg);
+    height: 100vh;
+    background-size: 18% 25%;
+    background-position: top left;
+    background-repeat: no-repeat;
+    background-clip: content-box;
+    
+}
+#mydiv2{
+    background-image: url(https://media.istockphoto.com/id/137010458/photo/xl-winter-forest-blizzard.jpg?s=612x612&w=0&k=20&c=9KtFhouzIBtjhBTA3DcbnW3SE6bH7QOZKCCe9ewYV2o=);
+    padding-bottom: 20px;
+    background-size: 18% 30%;
+    background-position: bottom right;
+    background-repeat: no-repeat;
+}
+#mydiv3{
+    background-image: url(https://media.istockphoto.com/id/175393339/photo/snow-covered-tree-in-winter-landscape-against-blue-sky.jpg?s=612x612&w=0&k=20&c=mdTXm50L1QgIA__8G7FKdp30e6XQvYhdqkDXlNCFBWg=);
+    background-size: 35% 60%;
+    padding-bottom: 100px;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-size: 26px;
+}
+h1{
+    text-align: center;
+    color: red;
+    padding: 30px;
+}
+h1::before{
+    content: "***";
+}
+h1::after{
+    content: "***";
+}
+
+p{
+   text-align: left;
+   /* text-shadow: .5px .5px red; */
+
+}

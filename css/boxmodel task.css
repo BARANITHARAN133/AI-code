@@ -1,0 +1,45 @@
+p{
+    border: 10px solid black;
+    border-width: 10px;
+    /* border-style: dashed; */
+    /* border-style: ridge; */
+    /* border-style: dotted; */
+    /* border-style: groove; */
+    /* border-style: outset; */
+    border-style: double;
+    /* border-radius: 50px; */
+    /* border-radius: 100%; */
+  
+    border-top-right-radius: 50px;
+    border-bottom-style: none;
+    border-color: rgb(245, 5, 221);
+    display: inline-block;
+    width: 300px;
+    margin: 80px;
+}
+div{
+    border: 1px solid black;
+    padding: 50px;
+    background-color: aqua;
+    border-right-color: cyan;
+}
+#mydiv{
+    border: 1px solid black;
+    background-color: yellow;
+    border-right-color: cyan;
+}
+#p1{
+    background-color: purple;
+    padding: 35px;
+    border-right-color: cyan;
+}
+#p2{
+    background-color: yellowgreen;
+    padding: 35px;
+    border-right-color: cyan;
+}
+#p3{
+    background-color: purple;
+    padding: 35px;
+    border-right-color: cyan;
+}
