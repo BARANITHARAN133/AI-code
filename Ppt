@@ -1,0 +1,63 @@
+I will share multiple documents from Google Drive.
+
+Your tasks:
+
+1. Read all the documents carefully.
+2. For each document:
+   - Identify the main topic
+   - Extract key points
+   - Write a short and clear summary in simple English
+
+3. Create a well-structured PowerPoint presentation using the combined content.
+
+Presentation Structure:
+
+Slide 1 – Title Slide  
+Slide 2 – Agenda  
+
+For each topic:
+- Concept explanation (short & clear)
+- Real-time example
+- If technical: where it is used in real projects
+
+Final Slides:
+- Key Takeaways
+- Conclusion
+
+Content Guidelines:
+- Use bullet points only (no long paragraphs)
+- Maximum 5–6 points per slide
+- Highlight important keywords in bold
+- Use simple spoken-English style
+- Do NOT copy directly from the document
+- Make it easy to explain in a presentation
+
+Real-Time Example Rules:
+- Add one practical real-world example for every concept
+- Examples should be relatable to:
+  - Student Management System
+  - Banking app
+  - E-commerce website
+  - Login/Registration system
+  - College portal
+  - Job portal
+- Show how the concept works in an actual application
+
+Design Instructions:
+- Professional and modern layout
+- Suggest icons or visuals for each slide
+- Keep slides clean and readable
+
+Output Format:
+
+For each slide provide:
+
+Slide Number:
+Slide Title:
+Slide Content (bullets):
+Real-Time Example:
+Speaker Notes (for explanation while presenting):
+
+Audience: [students / interview panel / team meeting]
+Presentation Duration: [5 / 10 / 15 minutes]
+Goal: [to explain concept / project review / viva / technical presentation]
